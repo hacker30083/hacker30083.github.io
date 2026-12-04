@@ -5,17 +5,29 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card">
       <div className="project-card__frame">
-        <img
-          className="project-card__image"
-          src={project.image}
-          alt={project.imageAlt}
-          loading="lazy"
-        />
+        <a
+          href={project.links[0]?.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            className="project-card__image"
+            src={project.image}
+            alt={project.imageAlt}
+            loading="lazy"
+          />
+        </a>
       </div>
 
       <div className="project-card__body">
         <header className="project-card__header">
-          <h3 className="project-card__title">{project.title}</h3>
+          <a
+          href={project.links[0]?.href}
+          target="_blank"
+          rel="noreferrer"
+          style={{textDecoration: 'none'}}>
+            <h3 className="project-card__title">{project.title}</h3>
+          </a>
           <p className="project-card__credit">{project.credit}</p>
         </header>
 
